@@ -1,88 +1,64 @@
-# Pharvia — at every step
+# Pharvia
 
-Pharvia is an online pharmacy storefront: search and order medicines, upload a prescription, pick a delivery pincode on an interactive globe and map, and save with PLUS membership. React + TypeScript + Vite on the frontend, Node.js + Express + MongoDB on the backend. See `Client/PROJECT_PROFILE.md` for the full write-up.
+An online pharmacy storefront for India. Search medicines, set your delivery pincode on a 3D globe that zooms into a street map, and fill a cart.
 
-## Table of Contents
+**[Live demo](https://pharvia-med.vercel.app)**
 
-- [Technologies Used](#technologies-used)
-- [Getting Started](#getting-started)
-  - [Frontend Setup](#frontend-setup)
-  - [Backend Setup](#backend-setup)
-- [Contributing](#contributing)
-- [License](#license)
+![Pharvia home page with medicine search, popular medicines and shortcuts](docs/home.jpg)
 
-## Technologies Used
+This is a portfolio project, not a real pharmacy. No medicines are sold and no payments are taken.
 
-**Frontend:**
+## Features
 
-- **React**: A JavaScript library for building user interfaces.
-- **Vite**: A next-generation frontend tool that provides a fast development server and optimized production builds.
+- **Delivery location:** enter a 6-digit pincode and a globe turns to the spot, then hands over to a street map with a pin. It uses India Post and OpenStreetMap data.
+- **Medicine search:** a `Ctrl K` search box, filters by form, sorting and eight categories.
+- **Cart:** quantities, bill summary and PLUS member prices, saved across reloads.
+- **Accounts:** sign up and log in from a dialog, with a password strength meter and inline errors.
+- **Accessibility:** keyboard-friendly menus and dialogs, visible focus and reduced-motion support.
 
-**Backend:**
+## What works today
 
-- **Node.js**: A JavaScript runtime built on Chrome's V8 JavaScript engine.
-- **Express**: A fast, unopinionated, minimalist web framework for Node.js.
+| Area | Status |
+|:--|:--|
+| Storefront, search, cart, delivery map | Working |
+| Sign up and log in | API included, using bcrypt and JWT |
+| Product catalogue | 10 sample medicines stored in the frontend |
+| Prescription upload | Screen only: checks and previews files, doesn't send them |
+| Checkout, offer codes, PLUS membership | Screens only |
 
-## Getting Started
+## Run it locally
 
-### Frontend Setup
+You need Node.js 20 or later. Accounts and the cart also need a MongoDB database.
 
-To get started with the frontend:
+```bash
+git clone https://github.com/mrahulgfx/Pharvia.git
+cd Pharvia/Client
+npm install
+```
 
-1. **Clone the Repository**:
+Create `Client/.env`:
 
-   ```sh
-   git clone <repository-url>
-   cd pharmacy-project
-   ```
+```
+VITE_BASE_URL=http://localhost:5000
+VITE_BASE_REGISTER=http://localhost:5000
+```
 
-2. **Install Dependencies**:
-   (Ensure you have Node.js and npm installed)
+Then run `npm run dev` and open http://localhost:5173.
 
-   ```sh
-   npm install
-   ```
+For accounts, start the API in a second terminal from the `Pharvia` folder:
 
-3. **Run the Development Server**:
+```bash
+cd Server
+npm install
+cp .env.example .env   # add MONGO_URI and JWT_SECRET
+node server.js
+```
 
-   ```sh
-   npm run dev
-   ```
+## Built with
 
-   This will start the Vite development server. Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
-
-4. **Build for Production**:
-   ```sh
-   npm run build
-   ```
-   This command builds the app for production to the `build` folder.
-
-### Backend Setup
-
-To set up the backend:
-
-1. **Navigate to Backend Directory**:
-
-   ```sh
-   cd backend
-   ```
-
-2. **Install Dependencies**:
-
-   ```sh
-   npm install
-   ```
-
-3. **Run the Backend Server**:
-   ```sh
-   npm start
-   ```
-   This will start the backend server. By default, it will run on [http://localhost:5000](http://localhost:5000).
-
-## Contributing
-
-Contributions are welcome! If you have any improvements or suggestions, feel free to fork the repository and submit a pull request.
+- **Frontend:** React 19, TypeScript, Vite, Tailwind CSS 4, Radix UI, Framer Motion, Leaflet, cobe
+- **Backend:** Node.js, Express, MongoDB, JWT
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+[MIT](LICENSE)
