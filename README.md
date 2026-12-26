@@ -28,7 +28,7 @@ This is a portfolio project, not a real pharmacy. No medicines are sold and no p
 
 ## Run it locally
 
-You need Node.js 20 or later. Accounts and the cart also need a MongoDB database.
+You need [Node.js](https://nodejs.org) 24. The API doesn't start on Node.js 26 yet. Accounts and the cart also need a MongoDB database.
 
 ```bash
 git clone https://github.com/mrahulgfx/Pharvia.git
@@ -44,6 +44,19 @@ VITE_BASE_REGISTER=http://localhost:5000
 ```
 
 Then run `npm run dev` and open http://localhost:5173.
+
+### Get your own keys
+
+No keys are included in this repo, so you use your own. The free plans are enough to run it locally.
+
+| Setting | Where to get it |
+|:--|:--|
+| `MONGO_URI` | Create a free cluster at [MongoDB Atlas](https://www.mongodb.com/cloud/atlas/register). Add a database user, allow your IP address under Network Access, then choose **Connect > Drivers** and copy the connection string. Put your user's password in it. |
+| `JWT_SECRET` | Make your own. Run `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` and paste the result. |
+
+Keep your `.env` files private. Git ignores them, so they won't be committed.
+
+### Start the API
 
 For accounts, start the API in a second terminal from the `Pharvia` folder:
 
